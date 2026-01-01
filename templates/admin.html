@@ -1,0 +1,81 @@
+{% extends "admin_base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="accordion" style="background-color: #4CAF50">
+<h2>📦 Pesanan Masuk</h2>
+
+{% set active_orders = orders | selectattr('status', 'ne', 'selesai') | list %}
+
+{% if active_orders %}
+    {% for o in active_orders %}
+    <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+            <div>
+                <b>#{{ o.id }}</b> – {{ o.username }}
+            </div>
+            <div>
+                <span class="status {{ o.status }}">{{ o.status }}</span>
+            </div>
+        </div>
+
+        <div class="accordion-body">
+            <p><b>Total:</b> Rp {{ "{:,.0f}".format(o.total)|replace(",", ".") }}</p>
+
+            <form method="POST" action="{{ url_for('update_order_status', order_id=o.id) }}">
+                <select name="status">
+                    <option value="diproses" {{ 'selected' if o.status=='diproses' }}>Diproses</option>
+                    <option value="dikirim" {{ 'selected' if o.status=='dikirim' }}>Dikirim</option>
+                    <option value="selesai" {{ 'selected' if o.status=='selesai' }}>Selesai</option>
+                </select>
+                <button type="submit">Update Status</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="empty-orders">
+        ✅ <b>Semua pesanan sudah selesai</b>
+    </div>
+{% endif %}
+</div>
+
+<div class="stats-container" style="background-color: #4CAF50">
+    <h3>📊 Statistik Penjualan Mingguan</h3>
+
+    <div class="stats-grid">
+        {% for s in weekly_stats %}
+        <div class="stats-card">
+            <h4>Minggu {{ s.week }} / {{ s.year }}</h4>
+
+            <p>
+                📦 Pesanan: <b>{{ s.total_orders }}</b>
+            </p>
+
+            <p>
+                💰 Pendapatan:
+                <b>
+                    Rp {{ "{:,.0f}".format(s.total_sales)|replace(",", ".") }}
+                </b>
+            </p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+    function toggleAccordion(el) {
+        const body = el.nextElementSibling;
+
+        // tutup accordion lain (opsional)
+        document.querySelectorAll('.accordion-body').forEach(b => {
+            if (b !== body) b.style.display = 'none';
+        });
+
+        body.style.display = body.style.display === 'block'
+            ? 'none'
+            : 'block';
+    }
+</script>
+{% endblock %}

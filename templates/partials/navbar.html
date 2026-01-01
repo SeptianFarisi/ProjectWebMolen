@@ -1,0 +1,47 @@
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="/" class="nav-logo">
+            🟢 <span>Molen</span>Sentosa
+        </a>
+
+        <div class="nav-menu" id="navMenu">
+<!--            <a href="/">Beranda</a>-->
+            <br>
+            {% if session.get('role') != 'admin' %}
+            <a href="/menu">Menu</a>
+
+            <a href="/cart" class="nav-cart">
+                🛒 <span id="cart-count" class="cart-badge" style="display: none"></span>
+            </a>
+
+            <a href="/order-history">Pesanan</a>
+            {% endif %}
+
+            {% if session.get('user_id') %}
+            <div class="nav-user">
+                <div class="user-avatar" onclick="toggleUserMenu()">
+                    {{ session.get('username')[0]|upper }}
+                </div>
+
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-name">
+                        {{ session.get('username') }}
+                    </div>
+
+                    {% if session.get('role') == 'admin' %}
+                        <a href="/admin">⚙️ Dashboard Admin</a>
+                    {% endif %}
+
+                    <a href="/logout" class="nav-logout">Logout</a>
+                </div>
+            </div>
+
+            {% else %}
+                <a href="/login" class="nav-login">Login</a>
+                <a href="/register" class="nav-register">Daftar</a>
+            {% endif %}
+        </div>
+
+        <div class="nav-toggle" onclick="toggleMenu()">☰</div>
+    </div>
+</nav>

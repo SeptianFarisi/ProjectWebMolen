@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Login/Register{% endblock %}
+
+{% block content %}
+<section id="auth" style="max-width: 400px; margin: 50px auto; text-align: center;">
+    <div class="login-container">
+        <h2>Masuk Akun</h2>
+
+        <form id="login-form" action="/login" method="POST">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" name="username" required placeholder="Masukkan username">
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" required placeholder="Masukkan password">
+            </div>
+
+            <button type="submit" class="btn-login">Login</button>
+        </form>
+
+        <div class="register-link">
+            Belum punya akun?
+            <a href="/register">Daftar di sini</a>
+        </div>
+
+        <div class="message">
+            {% with messages = get_flashed_messages() %}
+            {% if messages %}
+            {% for message in messages %}
+            {{ message }}
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+        </div>
+    </div>
+</section>
+{% endblock %}

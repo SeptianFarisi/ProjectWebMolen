@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Admin{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-body">
+
+<div class="admin-layout">
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+        <h2 class="admin-logo">🟢 Admin</h2>
+
+        <a href="/admin">📦 Pesanan</a>
+        <a href="/logout" class="logout">🚪 Logout</a>
+        <h3 class="footer-bottom">&copy; 2026 Molen Sentosa. All Rights Reserved.</h3>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="admin-main">
+        {% block content %}{% endblock %}
+
+    </main>
+</div>
+
+</body>
+</html>

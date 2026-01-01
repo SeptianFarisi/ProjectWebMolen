@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login/Register - Molen Sentosa</title>
+<!--    <script src="/static/js/script.js"></script>-->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+        .product {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin: 10px;
+            padding: 15px;
+            width: 250px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .product img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+        nav {
+            background-color: #333;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+        }
+        .tab {
+            display: none;
+        }
+        .tab.active {
+            display: block;
+        }
+        .tab-buttons {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .tab-buttons button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .tab-buttons button.active {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Molen Sentosa</h1>
+        <p>Akses akun belanja Anda</p>
+    </header>
+
+    <nav>
+        <a href="/">Beranda</a>
+        <a href="/menu">Menu</a>
+        <a href="/auth">Login/Register</a>
+    </nav>
+
+    <main class="auth-wrapper">
+        <div class="auth-card">
+            <!-- Tombol Tab Modern -->
+            <div class="tab-buttons">
+                <button id="login-tab" class="active">Login</button>
+                <button id="register-tab">Daftar</button>
+            </div>
+
+            <!-- Konten Tab Login -->
+            <div id="login" class="tab active">
+                <form id="login-form" action="/auth/login" method="POST">
+                    <div class="input-group">
+                        <label>Username</label>
+                        <input type="text" id="login-username" placeholder="Masukkan username" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="login-password" placeholder="Masukkan password" required>
+                    </div>
+                    <button type="submit" class="btn-main">Masuk</button>
+                </form>
+            </div>
+
+            <!-- Konten Tab Register -->
+            <div id="register" class="tab">
+                <form id="register-form" action="/register" method="POST">
+                    <div class="input-group">
+                        <label>Username Baru</label>
+                        <input type="text" id="register-username" placeholder="Buat username" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Email Baru</label>
+                        <input type="email" id="register-email" placeholder="Buat email" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Alamat Baru</label>
+                        <input type="text" id="register-address" placeholder="Buat alamat" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Password Baru</label>
+                        <input type="password" id="register-password" placeholder="Buat password" required>
+                    </div>
+                    <button type="submit" class="btn-main btn-dark">Buat Akun</button>
+                </form>
+            </div>
+
+            <p id="message"></p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Molen Sentosa. Semua Hak Dilindungi.</p>
+    </footer>
+
+    <!-- CSS Tambahan (Taruh di dalam tag <style>) -->
+    <style>
+        .auth-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+            min-height: 60vh;
+        }
+        .auth-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        .tab-buttons {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #eee;
+        }
+        .tab-buttons button {
+            flex: 1;
+            padding: 12px;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #888;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .tab-buttons button.active {
+            color: #4CAF50;
+            border-bottom: 3px solid #4CAF50;
+        }
+        .input-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        .btn-main {
+            width: 100%;
+            padding: 12px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .btn-dark { background: #333; }
+        #message { text-align: center; margin-top: 15px; color: #d9534f; }
+        .tab { display: none; }
+        .tab.active { display: block; }
+    </style>
+</body>
+</html>

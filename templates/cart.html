@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Keranjang Belanja{% endblock %}
+
+{% block content %}
+<div class="cart-container">
+    <h2 class="cart-title">🛒 Keranjang Belanja</h2>
+
+    {% if cart %}
+        {% for id, item in cart.items() %}
+        <div class="cart-item">
+            <button class="cart-remove" onclick="removeFromCart('{{ id }}')">✕</button>
+
+            <img src="{{ item.image }}" alt="{{ item.name }}">
+
+            <div class="cart-info">
+                <h4>{{ item.name }}</h4>
+
+                <div class="cart-price">
+                    Rp {{ "{:,.0f}".format(item.price)|replace(",", ".") }}
+                </div>
+
+                <input type="number"
+                       class="cart-qty"
+                       min="1"
+                       value="{{ item.qty }}"
+                       oninput="updateQty('{{ id }}', this.value)">
+            </div>
+        </div>
+        {% endfor %}
+
+        <div class="cart-total">
+            Total: <span id="cart-total">
+                Rp {{ "{:,.0f}".format(total)|replace(",", ".") }}
+            </span>
+        </div>
+    {% else %}
+        <p style="text-align:center;">Keranjang masih kosong</p>
+    {% endif %}
+
+    <a href="/checkout" class="btn-login">Checkout</a>
+    <a href="/order-history" class="btn-login">Riwayat Pesanan</a>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}

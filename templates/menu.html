@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Menu Produk - Molen Sentosa{% endblock %}
+
+{% block content %}
+<section id="produk">
+    <h2>Daftar Produk</h2>
+    <div class="filter">
+        <input type="text" id="search" placeholder="Cari produk..." onkeyup="filterProducts()">
+        <select id="category" onchange="filterProducts()">
+            <option value="">Semua Kategori</option>
+            <option value="coklat">Coklat</option>
+            <option value="keju">Keju</option>
+            <option value="pisang">Pisang</option>
+            <option value="pandan">Pandan</option>
+            <option value="skriyaka">Skriyaka</option>
+        </select>
+    </div>
+    <div class="menu" id="produk-list">
+        <!-- Produk akan diisi JS -->
+    </div>
+</section>
+{% endblock %}

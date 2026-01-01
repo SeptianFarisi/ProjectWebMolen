@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Detail Pesanan{% endblock %}
+
+{% block content %}
+<section style="max-width: 800px; margin: 50px auto;">
+    <h2>Detail Pesanan</h2>
+    <table style="width:100%; border-collapse: collapse;" border="1">
+        <thead>
+            <tr>
+                <th>Produk</th>
+                <th>Harga</th>
+                <th>Jumlah</th>
+                <th>Subtotal</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in order_items %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>Rp {{ item.price|float|round(2) }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>Rp {{ (item.price * item.quantity)|float|round(2) }}</td>
+                <td>{{ item.status }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <h3>Total: Rp {{ total }}</h3>
+</section>
+{% endblock %}

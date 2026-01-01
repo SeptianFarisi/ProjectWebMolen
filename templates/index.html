@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Beranda - Molen Sentosa{% endblock %}
+
+{% block content %}
+<section id="rekomendasi" style="text-align: center; padding: 40px 20px;">
+    <h2>Rekomendasi Untuk Anda</h2>
+    <div id="rekomendasi-list" style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+        <!-- Kartu produk akan diisi JS -->
+    </div>
+</section>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}

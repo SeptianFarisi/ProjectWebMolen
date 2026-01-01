@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Riwayat Belanja{% endblock %}
+
+{% block content %}
+<div class="order-container">
+    <h2 class="order-title">📦 Riwayat Pesanan</h2>
+
+    <a href="/order-history/all" style="margin-top:20px;">
+        Lihat Semua Pesanan
+    </a>
+    {% if orders %}
+        {% for o in orders %}
+        <div class="order-card">
+            <div class="order-header">
+                <span class="order-id">Order #{{ o.id }}</span>
+                <span class="order-status status-{{ o.status|lower }}">
+                    {{ o.status }}
+                </span>
+            </div>
+
+            <div class="order-body">
+                <div>
+                    <small>Total</small>
+                    <p>Rp {{ "{:,.0f}".format(o.total)|replace(",", ".") }}</p>
+                </div>
+                <div>
+                    <small>Tanggal</small>
+                    <p>{{ o.order_date }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="order-empty">Belum ada pesanan</p>
+    {% endif %}
+</div>
+{% endblock %}

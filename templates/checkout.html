@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <h2>Checkout</h2>
+
+    <form method="POST">
+        <div class="input-group">
+            <label>Alamat Pengiriman</label>
+            <textarea name="address" required
+                style="width:100%;padding:10px;border-radius:5px;"></textarea>
+        </div>
+
+        <h4>Total:
+            Rp {{ "{:,.0f}".format(total)|replace(",", ".") }}
+        </h4>
+
+        <button class="btn-login">Buat Pesanan</button>
+    </form>
+</div>
+{% endblock %}

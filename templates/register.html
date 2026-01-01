@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Molen Sentosa{% endblock %}
+
+{% block content %}
+<section id="register" style="max-width: 400px; margin: 50px auto; text-align: center;">
+    <div class="register-container">
+        <h2>Buat Akun Baru</h2>
+
+        <form id="register-form" action="/register" method="POST">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" name="username" required placeholder="Buat username">
+            </div>
+
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" name="email" required placeholder="Buat email">
+            </div>
+
+            <div class="input-group">
+                <label>Alamat</label>
+                <input type="text" name="address" required placeholder="Alamat lengkap">
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" required placeholder="Buat password">
+            </div>
+
+            <button type="submit" class="btn-register">Daftar</button>
+        </form>
+
+        <div class="login-link">
+            Sudah punya akun?
+            <a href="/auth">Login di sini</a>
+        </div>
+
+        <div class="message">
+            {% with messages = get_flashed_messages() %}
+            {% if messages %}
+            {% for message in messages %}
+            {{ message }}
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+        </div>
+    </div>
+</section>
+{% endblock %}

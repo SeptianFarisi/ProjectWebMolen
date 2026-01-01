@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Beranda - Molen Sentosa{% endblock %}
+
+{% block content %}
+<section style="max-width: 900px; margin: 40px auto;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+
+        <img src="{{ product.image_url }}"
+             style="width:100%; border-radius:12px; box-shadow:0 10px 20px rgba(0,0,0,.1)">
+
+        <div>
+            <h2>{{ product.name }}</h2>
+            <p style="margin:15px 0;">{{ product.description }}</p>
+
+            <h3 style="color:#4CAF50;">
+                Rp {{ "{:,.0f}".format(product.price)|replace(",", ".") }}
+            </h3>
+            {% if session.get('user_id') %}
+            <button type="button" class="btn-register"
+                onclick="addToCart({{ product.id }}, '{{ product.name }}', {{ product.price }})">
+                Tambah ke Keranjang
+            </button>
+            {% else %}
+                <a href="/login" class="btn-login">
+                    Login untuk membeli
+                </a>
+            {% endif %}
+        </div>
+
+    </div>
+</section>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}
